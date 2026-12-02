@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>youdidit.az</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--void:#05060f;--star:#f3efe6;--dim:#b3b4c8;--gold:#e8c27a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:radial-gradient(120% 80% at 50% 30%,#14173a 0%,#080a1c 55%,#05060f 100%) fixed;color:var(--star);font-family:'Instrument Sans',system-ui,sans-serif}
+body{background:transparent}
+#scroll{height:600vh}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.brand{position:fixed;top:max(16px,env(safe-area-inset-top));left:20px;z-index:3;font-family:Fraunces,Georgia,serif;font-size:20px;color:var(--star);text-decoration:none}
+.brand b{color:var(--gold);font-weight:500}
+.panel{position:fixed;left:0;right:0;bottom:0;z-index:2;padding:0 24px max(44px,env(safe-area-inset-bottom));text-align:center;opacity:0;visibility:hidden;pointer-events:none}
+.panel.center{top:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding-bottom:0}
+.panel h1,.panel h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(36px,9vw,68px);line-height:1.05;margin-bottom:14px;text-shadow:0 2px 24px rgba(5,6,15,.8)}
+.panel p{color:var(--dim);max-width:34ch;margin:0 auto;line-height:1.55;font-size:17px;text-shadow:0 1px 12px rgba(5,6,15,.9)}
+.panel.center p{max-width:30ch}
+.hint{position:absolute;bottom:max(32px,env(safe-area-inset-bottom));font-size:14px;color:var(--dim)}
+.hint::after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);animation:p 2.4s ease-in-out infinite}
+@keyframes p{0%,100%{opacity:.3}50%{opacity:1}}
+.btn{display:inline-block;margin-top:22px;padding:13px 30px;border-radius:999px;background:var(--gold);color:#1a1405;font-weight:500;font-size:16px;text-decoration:none}
+.btn:focus-visible,.dots button:focus-visible,.brand:focus-visible{outline:2px solid var(--star);outline-offset:3px}
+.dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:14px}
+.dots button{width:10px;height:10px;border-radius:50%;border:1px solid var(--dim);background:transparent;cursor:pointer;padding:0}
+.dots button.on{background:var(--gold);border-color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.hint::after{animation:none}}
+</style>
+</head>
+<body>
+<a class="brand" href="index.html">you<b>did</b>it.az</a>
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="scroll"></div>
+
+<section class="panel center" data-k="0">
+  <h1>Hər uğur bir kəşfdir.</h1>
+  <p>Kurslar, imtahanlar və sertifikatlar: hamısı bir qalaktikada.</p>
+  <div class="hint">Aşağı sürüşdür</div>
+</section>
+<section class="panel" data-k="1">
+  <h2>Kurslar</h2>
+  <p>Beynəlxalq kursları və təhsil imkanlarını bir yerdə kəşf et.</p>
+</section>
+<section class="panel" data-k="2">
+  <h2>İmtahanlar</h2>
+  <p>Hansı imtahana nə vaxt və necə hazırlaşmaq lazımdır: aydın plan.</p>
+</section>
+<section class="panel" data-k="3">
+  <h2>Sertifikatlar</h2>
+  <p>Qazandıqların profilində toplanır. Başla və ilk sertifikatını əlavə et.</p>
+  <a class="btn" href="index.html">Sayta keç</a>
+</section>
+
+<nav class="dots" aria-label="Bölmələr"></nav>
+
+<script>
+(()=>{
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const panels=[...document.querySelectorAll('.panel')];
+const dotsEl=document.querySelector('.dots');
+const names=['Giriş','Kurslar','İmtahanlar','Sertifikatlar'];
+const dots=names.map((n,k)=>{const b=document.createElement('button');b.setAttribute('aria-label',n);
+  b.onclick=()=>scrollTo({top:k/3*(document.documentElement.scrollHeight-innerHeight),behavior:reduce?'auto':'smooth'});
+  dotsEl.appendChild(b);return b;});
+
+const R=100;
+const planets=[
+ {x:-R*1.4,c:['#c9fbf4','#2aa9a0','#0a3446'],halo:'90,209,200',ring:false,moons:1},
+ {x: R*1.5,c:['#ffe6cc','#ff8a5c','#5a1f2a'],halo:'255,138,92',ring:false,moons:2},
+ {x:-R*1.2,c:['#ebe3ff','#9b7bff','#2a1f5c'],halo:'155,123,255',ring:true,moons:0}
+];
+let W,H,DPR,F,vy,d0,G,stopZ,stopX,stars=[],gal=[];
+
+function build(){
+  const n=W<600?650:1100, zmax=G*4;
+  stars=[];
+  for(let i=0;i<n;i++){
+    const z=Math.random()*zmax, k=z*0.75;
+    stars.push({x:(Math.random()-.5)*2*(300+k*W/F),y:(Math.random()-.5)*2*(300+k*H/F),z,s:1.5+Math.random()*3.5,h:Math.random()});
+  }
+  gal=[];
+  for(let i=0;i<(W<600?900:1500);i++){
+    const d=Math.pow(Math.random(),.7), arm=i%3;
+    gal.push({a:d*5.2+arm*2.094+(Math.random()-.5)*.55*(1-d*.5),r:d,s:.6+Math.random()*1.6,g:i%3});
+  }
+}
+function resize(){
+  W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,2);
+  cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+  F=H*.9;vy=H*.4;
+  const m=Math.min(W,H);
+  d0=F*R/(.22*m);G=d0*3;
+  stopZ=[0,G-d0,G*2-d0,G*3-d0];
+  stopX=[0,planets[0].x,planets[1].x,planets[2].x];
+  build();
+}
+addEventListener('resize',resize);resize();
+
+let mx=0,my=0,tmx=0,tmy=0;
+addEventListener('pointermove',e=>{tmx=e.clientX/W*2-1;tmy=e.clientY/H*2-1;});
+
+function target(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+  const s=Math.min(p*3,3-1e-6),k=Math.floor(s);
+  let u=Math.min(1,Math.max(0,(s-k-.22)/.56));u=u*u*(3-2*u);
+  return {z:stopZ[k]+(stopZ[k+1]-stopZ[k])*u,x:stopX[k]+(stopX[k+1]-stopX[k])*u};
+}
+let cz=0,cx=0;
+
+const gcol=['rgba(180,190,255,','rgba(255,214,170,','rgba(200,160,255,'];
+function drawGalaxy(t,alpha,scale){
+  if(alpha<=.01)return;
+  const Rg=Math.min(W,H)*.62*scale, rot=reduce?0:t*.00003;
+  ctx.save();ctx.translate(W/2,vy);ctx.rotate(-.35);ctx.scale(1,.5);
+  const g=ctx.createRadialGradient(0,0,0,0,0,Rg*.5);
+  g.addColorStop(0,`rgba(255,226,180,${.35*alpha})`);g.addColorStop(1,'rgba(255,226,180,0)');
+  ctx.fillStyle=g;ctx.fillRect(-Rg,-Rg,Rg*2,Rg*2);
+  for(const q of gal){
+    const a=q.a+rot*(1.6-q.r),x=Math.cos(a)*q.r*Rg,y=Math.sin(a)*q.r*Rg;
+    ctx.fillStyle=gcol[q.g]+(alpha*(.85-q.r*.5))+')';
+    ctx.fillRect(x,y,q.s,q.s);
+  }
+  ctx.restore();
+}
+
+function drawPlanet(p,sx,sy,r,t,i){
+  const h=ctx.createRadialGradient(sx,sy,r*.9,sx,sy,r*2.3);
+  h.addColorStop(0,`rgba(${p.halo},.30)`);h.addColorStop(1,`rgba(${p.halo},0)`);
+  ctx.fillStyle=h;ctx.beginPath();ctx.arc(sx,sy,r*2.3,0,7);ctx.fill();
+  const ring=(a0,a1)=>{
+    ctx.save();ctx.translate(sx,sy);ctx.rotate(-.35);ctx.scale(1,.28);
+    ctx.strokeStyle='rgba(235,225,255,.5)';ctx.lineWidth=r*.2;ctx.beginPath();ctx.arc(0,0,r*1.75,a0,a1);ctx.stroke();
+    ctx.strokeStyle='rgba(235,225,255,.35)';ctx.lineWidth=r*.07;ctx.beginPath();ctx.arc(0,0,r*1.45,a0,a1);ctx.stroke();
+    ctx.restore();
+  };
+  if(p.ring)ring(Math.PI,Math.PI*2);
+  const g=ctx.createRadialGradient(sx-r*.35,sy-r*.4,r*.1,sx,sy,r);
+  g.addColorStop(0,p.c[0]);g.addColorStop(.45,p.c[1]);g.addColorStop(1,p.c[2]);
+  ctx.save();ctx.beginPath();ctx.arc(sx,sy,r,0,7);ctx.clip();
+  ctx.fillStyle=g;ctx.fillRect(sx-r,sy-r,r*2,r*2);
+  ctx.fillStyle='rgba(255,255,255,.07)';
+  for(let k=0;k<6;k++){
+    const yy=sy-r+(k*.34+.04*Math.sin(t*.0004+k+i))*r;
+    ctx.fillRect(sx-r,yy,r*2,r*(.1+.05*(k%2)));
+  }
+  const sh=ctx.createRadialGradient(sx-r*.55,sy-r*.55,r*.5,sx-r*.55,sy-r*.55,r*1.7);
+  sh.addColorStop(0,'rgba(2,3,12,0)');sh.addColorStop(1,'rgba(2,3,12,.78)');
+  ctx.fillStyle=sh;ctx.fillRect(sx-r,sy-r,r*2,r*2);
+  ctx.restore();
+  if(p.ring)ring(0,Math.PI);
+  for(let m=0;m<p.moons;m++){
+    const a=(reduce?m*2:t*.0004*(1+m*.5))+m*2.4,d=r*(1.55+m*.4);
+    const mx_=sx+Math.cos(a)*d,my_=sy+Math.sin(a)*d*.35;
+    ctx.fillStyle='#e9e6f2';ctx.beginPath();ctx.arc(mx_,my_,r*(.09-m*.02),0,7);ctx.fill();
+  }
+}
+
+function frame(t){
+  const tg=target();
+  cz+=(tg.z-cz)*.07;cx+=(tg.x-cx)*.07;
+  mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
+  const camx=cx+(reduce?0:mx*40),camy=reduce?0:my*25;
+  ctx.clearRect(0,0,W,H);
+
+  drawGalaxy(t,Math.max(0,1-cz/(d0*1.6)),1+cz/d0*1.5);
+
+  for(const s of stars){
+    const dz=s.z-cz;if(dz<20)continue;
+    const k=F/dz,sx=W/2+(s.x-camx)*k,sy=vy+(s.y-camy)*k;
+    if(sx<-5||sx>W+5||sy<-5||sy>H+5)continue;
+    const sz=Math.min(3,s.s*k),a=Math.min(1,3000/dz)*(.65+.35*Math.sin(t*.002+s.h*40));
+    ctx.fillStyle=s.h>.8?`rgba(255,214,170,${a})`:s.h<.2?`rgba(170,190,255,${a})`:`rgba(243,239,230,${a})`;
+    if(sz>1.8){ctx.beginPath();ctx.arc(sx,sy,sz/2,0,7);ctx.fill();}else ctx.fillRect(sx,sy,sz,sz);
+  }
+
+  for(let i=2;i>=0;i--){
+    const dz=G*(i+1)-cz;if(dz<40)continue;
+    const k=F/dz;
+    drawPlanet(planets[i],W/2+(planets[i].x-camx)*k,vy+(0-camy)*k,R*k,t,i);
+  }
+
+  let near=0,best=1e9;
+  panels.forEach((el,i)=>{
+    const dist=Math.abs(cz-stopZ[i]);if(dist<best){best=dist;near=i;}
+    const w=Math.max(0,1-dist/(d0*1.1));
+    el.style.opacity=w;
+    el.style.visibility=w<.01?'hidden':'visible';
+    el.style.transform=`translateY(${(1-w)*14}px)`;
+    el.style.pointerEvents=w>.6?'auto':'none';
+  });
+  dots.forEach((d,i)=>d.classList.toggle('on',i===near));
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
