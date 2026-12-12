@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A1 qrammatika testi — Youdidit.az</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ff;--paper:#fff;--ink:#1d1b4b;--muted:#6a6891;--line:#dcd8f5;--accent:#6d4cff;--tint:#efeaff;--ok:#16a36a;--okbg:#dff7ea;--no:#d6336c;--nobg:#ffe3ee;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#10102a;--paper:#181840;--ink:#ecebff;--muted:#a3a1cf;--line:#2e2d63;--accent:#9b84ff;--tint:#232256;--okbg:#0f3a2b;--nobg:#4a1530;--ok:#4be0a0;--no:#ff7aa8;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;min-height:100vh;padding:calc(20px + env(safe-area-inset-top,0px)) 18px calc(30px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:640px;margin:0 auto}
+h1{font:800 26px/1.15 Fraunces,Georgia,serif;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--muted);margin-bottom:8px}
+.lv{font-weight:700;padding:2px 12px;border-radius:99px;background:var(--tint);color:var(--accent)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6d4cff,#3aa0ff);transition:width .3s}
+.boost{background:var(--tint);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 10px 10px 0;margin-bottom:16px;font-weight:500}
+.card{background:var(--paper);border-radius:16px;padding:22px 20px;box-shadow:0 0 0 1px var(--line)}
+.q{font:700 21px/1.4 Figtree,sans-serif;margin:0 0 18px}
+.bl{display:inline-block;width:64px;border-bottom:3px solid var(--accent);margin:0 3px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible,.go:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.no{background:var(--nobg);border-color:var(--no)}
+.fb{margin-top:6px;padding:14px 16px;border-radius:12px;font-size:16px}
+.fb.ok{background:var(--okbg)}
+.fb.no{background:var(--nobg)}
+.fb b{display:block;margin-bottom:2px}
+.fb a{color:var(--accent);font-weight:700}
+.go{display:block;width:100%;margin-top:14px;font:700 17px Figtree,sans-serif;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:14px;cursor:pointer}
+.score{font:800 56px/1 Fraunces,Georgia,serif;margin:6px 0}
+.weak{padding-left:20px;margin:8px 0 0}
+.weak li{margin-bottom:6px}
+.weak a{color:var(--accent);font-weight:600}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>A1 qrammatika testi</h1>
+<p class="sub" id="sub">25 sual, asandan çətinə. Hər cəhddə suallar dəyişir.</p>
+<div class="card hide" id="stats" style="margin-bottom:14px;font-size:15px;padding:14px 16px"></div>
+<div id="quiz">
+<div class="top"><span id="no"></span><span class="lv" id="lv"></span></div>
+<div class="bar"><i id="pg"></i></div>
+<div class="boost" id="boost"></div>
+<div class="card"><p class="q" id="qt"></p><div id="ops"></div><div id="fb"></div><button class="go hide" id="nx">Növbəti</button></div>
+</div>
+<div id="res" class="card hide"></div>
+</div>
+<script>
+(function(){
+// [səviyyə (1 asan, 2 orta, 3 çətin), mövzu, sual, düzgün cavab, səhv1, səhv2, səhv3]
+var B=[
+[1,1,"She ___ a teacher.","is","am","are","be"],
+[1,1,"I ___ from Baku.","am","is","are","be"],
+[1,1,"They ___ students.","are","is","am","be"],
+[1,3,"He eats ___ apple every day.","an","a","the","two"],
+[1,2,"This is ___ book. (mənim)","my","me","I","am"],
+[1,4,"Plural of “book”:","books","bookes","bookies","bookss"],
+[1,5,"___ is my pen. (yaxında)","This","These","Those","There"],
+[1,7,"I ___ got a new phone.","have","has","am","do"],
+[1,8,"She ___ in a bank.","works","work","working","is work"],
+[1,11,"___ your book, please.","Open","Opens","Opening","To open"],
+[1,12,"I ___ swim.","can","cans","am","can to"],
+[1,10,"___ is your name?","What","Where","When","Who"],
+[2,1,"___ you a student? — Yes, I am.","Are","Is","Am","Do"],
+[2,1,"He ___ at home. (mənfi)","isn’t","aren’t","amn’t","don’t"],
+[2,2,"Aysel is my sister. ___ name is long.","Her","His","Hers","She"],
+[2,3,"She is ___ engineer.","an","a","some","many"],
+[2,4,"Plural of “city”:","cities","citys","cityes","citis"],
+[2,4,"Plural of “child”:","children","childs","childen","childes"],
+[2,6,"There ___ two chairs in the room.","are","is","has","have"],
+[2,7,"She ___ got two sisters.","has","have","is","does"],
+[2,8,"He ___ English every day.","studies","study","studys","studying"],
+[2,8,"Do you ___ coffee?","like","likes","liking","to likes"],
+[2,9,"I ___ drink tea in the morning. (hər gün)","always","last","tomorrow","ago"],
+[2,10,"___ do you live? — In Ganja.","Where","Who","Why","When"],
+[2,12,"He can’t ___ a car.","drive","drives","driving","to drive"],
+[2,14,"The meeting is ___ Monday.","on","in","at","to"],
+[2,13,"They are ___ football now.","playing","play","plays","to play"],
+[2,15,"I don’t have ___ money.","any","some","a","an"],
+[2,16,"Can you help ___?","me","I","my","mine"],
+[2,5,"___ shoes are new. (yaxında, cəm)","These","This","That","It"],
+[3,8,"She ___ like coffee. (mənfi)","doesn’t","don’t","isn’t","not"],
+[3,8,"___ he speak French?","Does","Do","Is","Has"],
+[3,8,"My brother ___ to school by bus.","goes","go","gos","is go"],
+[3,8,"They ___ work on Sundays. (mənfi)","don’t","doesn’t","aren’t","not"],
+[3,9,"He is ___ late. (0%)","never","always","often","usually"],
+[3,9,"She ___ goes to work by bus. (80%)","usually","never","rarely","tomorrow"],
+[3,13,"What ___ you doing now?","are","do","does","is"],
+[3,13,"Look! The baby ___.","is sleeping","sleeps","sleep","sleeping"],
+[3,13,"She ___ dinner at the moment.","is cooking","cooks","cook","cooking"],
+[3,13,"“run” + -ing =","running","runing","runeing","runnning"],
+[3,14,"I was born ___ 1998.","in","on","at","to"],
+[3,14,"The class starts ___ 9 o’clock.","at","in","on","to"],
+[3,14,"The bank is ___ the school. (yanında)","next to","next","to next","near of"],
+[3,15,"How ___ milk do we need?","much","many","any","few"],
+[3,15,"How ___ students are there?","many","much","any","a lot"],
+[3,15,"Would you like ___ tea?","some","any","a","many"],
+[3,16,"She calls ___ every day. (biz)","us","we","our","ours"],
+[3,16,"He hates ___ up early.","getting","get","gets","to getting"],
+[3,16,"I love ___ books.","reading","read","reads","to reads"],
+[3,17,"I ___ at home yesterday.","was","were","am","is"],
+[3,17,"They ___ tired last night.","were","was","are","be"],
+[3,17,"___ she late? — No, she wasn’t.","Was","Were","Is","Did"],
+[3,6,"___ there any students? — No, there aren’t.","Are","Is","Do","Have"],
+[3,6,"There ___ a cafe near here. (mənfi)","isn’t","aren’t","haven’t","doesn’t"],
+[3,7,"___ he got a laptop? — Yes, he has.","Has","Have","Does","Is"],
+[3,7,"We ___ got a car. (mənfi)","haven’t","hasn’t","don’t","aren’t"],
+[3,12,"___ I open the window?","Can","Do","Am","Does"],
+[3,2,"Tural is my brother. ___ job is easy.","His","Her","Its","He"],
+[3,3,"I like ___. (ümumi fikir, cəm)","dogs","a dog","an dog","a dogs"],
+[3,1,"My parents ___ doctors, and my sister ___ a nurse.","are … is","is … are","are … are","is … is"]
+];
+var T={1:["To be","I am, he/she/it is, you/we/they are. Mənfi: not, sual: fel əvvələ keçir."],
+2:["Əvəzliklər və yiyəlik sifətləri","my, your, his, her, its, our, their isimdən əvvəl gəlir; seçim sahibdən asılıdır."],
+3:["Artikllər","a samit səsindən, an sait səsindən əvvəl gəlir; cəm isimlərlə ümumi fikirdə artikl yoxdur."],
+4:["İsimlərin cəmi","Əksər isimlər +s alır; s, sh, ch, x, o +es; samit+y → ies. Qaydasız: child → children."],
+5:["this / that / these / those","this/these yaxın, that/those uzaq; these və those cəmdir."],
+6:["There is / There are","Tək isimlə there is, cəm isimlə there are; sual və mənfidə cəmlə any işlənir."],
+7:["Have got / has got","I/you/we/they have got, he/she/it has got; mənfi: haven’t / hasn’t."],
+8:["Present Simple","he/she/it ilə fel -s alır; mənfi və sualda do/does işlənir və fel sadə qalır."],
+9:["Tezlik zərfləri","always, usually, often, never əsas feldən əvvəl, to be-dən sonra gəlir."],
+10:["Sual sözləri","What, Where, When, Who, Why, How cümlənin əvvəlinə qoyulur."],
+11:["Əmr forması","Fel şəxs əvəzliyi olmadan sadə formada işlənir; mənfi: Don’t + fel."],
+12:["Can / can’t","can-dan sonra fel sadə formada gəlir (nə to, nə -s)."],
+13:["Present Continuous","am/is/are + fel + -ing: indi baş verən iş. Qısa saitli tək hecalı fellərdə samit ikilənir: run → running."],
+14:["in / on / at","in: ay, il, şəhər; on: gün, tarix; at: saat və dəqiq yer."],
+15:["some / any, much / many","some müsbətdə, any sual və mənfidə; many sayıla bilənlə, much sayıla bilməyənlə."],
+16:["Obyekt əvəzlikləri və like + -ing","me, you, him, her, it, us, them feldən sonra gəlir; like/love/hate-dən sonra fel -ing alır."],
+17:["Was / were","I/he/she/it was, you/we/they were; sual: Was he…? Mənfi: wasn’t / weren’t."]};
+var LV=[0,5,8,12],LN=["","Asan","Orta","Çətin"];
+var OKM=["Əla! Belə davam et.","Düzdür! Beynin yaxşı işləyir.","Bəli! Bu mövzunu bilirsən.","Super! Hər düzgün cavab səni irəli aparır."];
+var NOM=["Narahat olma, səhv öyrənmənin bir hissəsidir. Qaydanı oxu, növbəti sual sənindir.","Bu dəfə olmadı, amma indi bu qaydanı bilirsən. İrəli!","Hər usta bir vaxt səhv edib. Davam et, sən bacarırsan."];
+var BOOST={0:"Başlayırıq! Hər sual səni irəli aparır.",8:"Üçdə bir keçildi. Sürəti saxla!",16:"Finişə az qalıb, dayanma!",22:"Son addımlar. Sən bacarırsan!"};
+var $=function(i){return document.getElementById(i)};
+var sh=function(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a};
+var rnd=function(a){return a[Math.floor(Math.random()*a.length)]};
+var seen=[],S={h:[],m:{}};
+try{seen=JSON.parse(localStorage.getItem("a1t")||"[]");S=JSON.parse(localStorage.getItem("a1s")||"null")||S}catch(e){}
+function sv(){try{localStorage.setItem("a1t",JSON.stringify(seen));localStorage.setItem("a1s",JSON.stringify(S))}catch(e){}}
+var q,i,score,wrong;
+function pick(mode){var out=[];
+ if(mode==="miss"){B.forEach(function(x,n){if(S.m[n])out.push({x:x,n:n})});
+  return sh(out).slice(0,25).sort(function(a,b){return a.x[0]-b.x[0]})}
+ var rk=function(o){return S.m[o.n]?0:seen.indexOf(o.n)>-1?2:1};
+ for(var l=1;l<=3;l++){var pool=[];B.forEach(function(x,n){if(x[0]===l)pool.push({x:x,n:n})});
+  pool=sh(pool).sort(function(a,b){return rk(a)-rk(b)});
+  out=out.concat(pool.slice(0,LV[l]))}
+ return out}
+function stats(){var h=S.h,mc={},tot=0,el=$("stats");
+ Object.keys(S.m).forEach(function(n){tot++;var t=B[n][1];mc[t]=(mc[t]||0)+1});
+ if(!h.length){el.classList.add("hide");return}
+ var best=Math.max.apply(null,h.map(function(a){return a.s/a.n})),last=h[h.length-1];
+ var tp=Object.keys(mc).sort(function(a,b){return mc[b]-mc[a]}).slice(0,3).map(function(t){return T[t][0]}).join(", ");
+ el.classList.remove("hide");
+ el.innerHTML="Cəhd sayı: <b>"+h.length+"</b> · Son nəticə: <b>"+last.s+"/"+last.n+"</b> · Ən yaxşı: <b>"+Math.round(best*100)+"%</b><br>"+(tot?"Təkrar lazım olan sual: <b>"+tot+"</b>. Ən çox: "+tp:"Təkrarlanacaq səhv qalmayıb. Əla!")}
+function start(mode){q=pick(mode);if(!q.length){mode=0;q=pick()}
+ if(mode!=="miss")seen=q.map(function(o){return o.n});
+ $("sub").textContent=mode==="miss"?"Əvvəl səhv etdiyin suallar. Düzgün cavab verdikcə siyahıdan çıxır.":"25 sual, asandan çətinə. Hər cəhddə suallar dəyişir.";
+ sv();i=0;score=0;wrong=[];$("quiz").classList.remove("hide");$("res").classList.add("hide");stats();show()}
+function show(){var x=q[i].x,ops=sh(x.slice(3));
+ $("no").textContent="Sual "+(i+1)+" / "+q.length;$("lv").textContent=LN[x[0]];
+ $("pg").style.width=(i/q.length*100)+"%";
+ $("boost").textContent=BOOST[i]||$("boost").textContent;if(BOOST[i]===undefined&&!$("boost").textContent)$("boost").textContent=BOOST[0];
+ $("qt").innerHTML=x[2].replace("___",'<span class="bl"></span>');
+ $("fb").innerHTML="";$("nx").classList.add("hide");$("nx").textContent=i===q.length-1?"Nəticəni gör":"Növbəti";
+ var box=$("ops");box.innerHTML="";
+ ops.forEach(function(t){var b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=function(){answer(b,t)};box.appendChild(b)})}
+function answer(btn,t){var x=q[i].x,good=t===x[3],n=q[i].n;
+ if(good)delete S.m[n];else S.m[n]=(S.m[n]||0)+1;sv();
+ [].forEach.call($("ops").children,function(b){b.disabled=true;if(b.textContent===x[3])b.classList.add("ok")});
+ var f=$("fb");
+ if(good){score++;btn.classList.add("ok");f.className="fb ok";f.innerHTML="<b>"+rnd(OKM)+"</b>"}
+ else{btn.classList.add("no");wrong.push(x[1]);var m=T[x[1]];f.className="fb no";
+  f.innerHTML="<b>Düzgün cavab: "+x[3]+"</b>Mövzu: <b style='display:inline'>"+m[0]+"</b><br>"+m[1]+"<br><br>"+rnd(NOM)+" <a href='a1-grammar.html#s"+x[1]+"' target='_blank'>Bölməyə bax</a>"}
+ $("nx").classList.remove("hide")}
+$("nx").onclick=function(){i++;if(i<q.length)show();else finish()};
+function finish(){$("quiz").classList.add("hide");var r=$("res");r.classList.remove("hide");
+ S.h.push({d:Date.now(),s:score,n:q.length});if(S.h.length>50)S.h.shift();sv();stats();
+ var pc=score/q.length,mt=Object.keys(S.m).length;
+ var msg=pc>=.88?"Möhtəşəm! A1 qrammatikasını ustalıqla bilirsən. Növbəti səviyyəyə hazırsan.":pc>=.68?"Əla nəticə! Bir az təkrarla, 100%-ə çox yaxınsan.":pc>=.48?"Yaxşı başlanğıc! Səhv etdiyin mövzulara bax və yenidən cəhd et, hər cəhdlə güclənirsən.":"Hər usta bir vaxt yeni başlayıb. Mövzuları oxu və yenidən yoxla, irəliləyəcəksən.";
+ var u=wrong.filter(function(v,k){return wrong.indexOf(v)===k}),h="<p class='sub'>Nəticən</p><div class='score'>"+score+" / "+q.length+"</div><div class='bar'><i style='width:"+(score/q.length*100)+"%'></i></div><p><b>"+msg+"</b></p>";
+ if(u.length){h+="<p>Təkrarlamalı mövzular:</p><ul class='weak'>"+u.map(function(t){return"<li><a href='a1-grammar.html#s"+t+"' target='_blank'>"+T[t][0]+"</a></li>"}).join("")+"</ul>"}
+ h+="<button class='go' id='again'>Yeni suallarla yenidən başla</button>";
+ if(mt)h+="<button class='go' id='miss' style='background:var(--ink);color:var(--bg)'>Səhvlərimi təkrarla ("+mt+")</button>";
+ r.innerHTML=h;$("again").onclick=function(){start()};if(mt)$("miss").onclick=function(){start("miss")};window.scrollTo(0,0)}
+start();
+})();
+</script>
+</body>
+</html>
