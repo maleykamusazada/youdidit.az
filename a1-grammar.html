@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A1 İngilis dili qrammatikası — Youdidit.az</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ff;--paper:#fff;--ink:#1d1b4b;--muted:#6a6891;--line:#dcd8f5;--accent:#6d4cff;--sky:#3aa0ff;--hero:#1d1b4b;--tint:#efeaff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#10102a;--paper:#181840;--ink:#ecebff;--muted:#a3a1cf;--line:#2e2d63;--accent:#9b84ff;--sky:#6bb8ff;--hero:#0a0a1f;--tint:#232256;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;padding-bottom:110px}
+header{background:var(--hero);color:#fff;padding:calc(48px + env(safe-area-inset-top,0px)) 24px 44px;background-image:radial-gradient(circle at 85% 20%,rgba(109,76,255,.55),transparent 55%),radial-gradient(circle at 10% 100%,rgba(58,160,255,.35),transparent 50%)}
+.wrap{max-width:720px;margin:0 auto}
+h1{font:800 clamp(32px,8vw,52px)/1.08 Fraunces,Georgia,serif;margin:0 0 14px;letter-spacing:-.02em}
+header p{margin:0;color:#cfcbff;max-width:46ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:0 24px;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:6px 14px;border-radius:99px;background:var(--tint)}
+nav a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{padding:12px 24px}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+section:last-child{border:0}
+h2{font:800 28px/1.2 Fraunces,Georgia,serif;margin:0 0 18px;display:flex;gap:14px;align-items:baseline}
+h2 span{font:600 18px Figtree,sans-serif;color:var(--accent);min-width:1.6em}
+.rule{border-left:4px solid var(--accent);background:var(--tint);padding:14px 18px;border-radius:0 12px 12px 0;margin:0 0 20px}
+.rule b.t{color:var(--accent)}
+table{border-collapse:collapse;width:100%;margin:18px 0;background:var(--paper);border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{background:var(--tint);font-weight:700}
+tr:last-child td{border:0}
+h3{font:600 18px Figtree,sans-serif;margin:26px 0 6px;color:var(--accent)}
+ul{list-style:none;padding:0;margin:0}
+li{padding:11px 4px;border-bottom:1.5px dashed var(--line)}
+li b{font-weight:700}
+li span{color:var(--muted)}
+em{font-style:normal;font-weight:700;color:var(--accent)}
+mark{color:#1d1b4b;border-radius:4px;padding:1px 3px;margin:0 -3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark span,mark em,mark b{color:#1d1b4b}
+.m-y{background:linear-gradient(transparent 8%,#ffe45e 8% 94%,transparent 94%)}
+.m-g{background:linear-gradient(transparent 8%,#8ff0b5 8% 94%,transparent 94%)}
+.m-p{background:linear-gradient(transparent 8%,#ffb3d9 8% 94%,transparent 94%)}
+.m-b{background:linear-gradient(transparent 8%,#9fd3ff 8% 94%,transparent 94%)}
+body.mk main{-webkit-tap-highlight-color:transparent;cursor:crosshair}
+body.mk li{cursor:pointer}
+#bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;align-items:center;gap:10px;background:var(--hero);color:#fff;padding:9px 12px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100% - 24px)}
+#bar button{border:0;font:inherit;cursor:pointer}
+#tog{background:#fff;color:#1d1b4b;font-weight:700;padding:8px 16px;border-radius:99px;white-space:nowrap}
+body.mk #tog{background:#ffe45e}
+.c{width:28px;height:28px;border-radius:50%;border:3px solid transparent;flex:none}
+.c.on{border-color:#fff}
+#clr{background:none;color:#cfcbff;font-size:14px;padding:6px}
+#hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--paper);color:var(--ink);font-size:14px;padding:6px 14px;border-radius:99px;box-shadow:0 0 0 1px var(--line);display:none;z-index:9;text-align:center}
+body.mk #hint{display:block}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>A1 İngilis dili qrammatikası</h1><p>Hər mövzuda əvvəl izah, sonra nümunələr. Aşağıdakı markerlə vacib yerləri rənglə.</p></div></header>
+<nav><div class="wrap"><a href="#s1">To be</a><a href="#s2">Əvəzliklər</a><a href="#s3">Artikllər</a></div></nav>
+<main><div class="wrap" id="lessons">
+
+<section id="s1">
+<h2><span>1</span>To be: am / is / are</h2>
+<div class="rule"><b class="t">İzah.</b> İngilis dilində cümlənin mütləq feli olmalıdır. Azərbaycan dilində “Mən müəlliməm” deyəndə “-əm” şəkilçisi kifayətdir, ingilis dilində isə <em>I am a teacher</em> deyirik. Bu fel <b>to be</b> adlanır və “-dır, -dir, -əm, -sən” şəkilçilərinin işini görür.</div>
+<table><tr><th>Şəxs</th><th>Tam forma</th><th>Qısa forma</th></tr>
+<tr><td>I</td><td>I am</td><td>I’m</td></tr>
+<tr><td>You</td><td>you are</td><td>you’re</td></tr>
+<tr><td>He / She / It</td><td>he is</td><td>he’s</td></tr>
+<tr><td>We</td><td>we are</td><td>we’re</td></tr>
+<tr><td>They</td><td>they are</td><td>they’re</td></tr></table>
+<p>Mənfi cümlədə feldən sonra <b>not</b> qoyulur: <em>I am not, he isn’t, they aren’t</em>. Sual cümləsində fel şəxsdən əvvələ keçir: <em>Are you a student?</em> Qısa cavabda fel təkrarlanır: <em>Yes, I am. / No, I’m not.</em> Diqqət: <em>Yes, I’m</em> deyilmir.</p>
+<h3>Nümunələr</h3>
+<ul>
+<li><b>I am from Baku.</b> <span>(Mən Bakıdanam.)</span></li>
+<li><b>She is a doctor.</b> <span>(O, həkimdir.)</span></li>
+<li><b>We are students.</b> <span>(Biz tələbəyik.)</span></li>
+<li><b>He isn’t at home.</b> <span>(O, evdə deyil.)</span></li>
+<li><b>Are you tired? Yes, I am.</b> <span>(Yorğunsan? Bəli.)</span></li>
+<li><b>Is she your sister? No, she isn’t.</b> <span>(O, bacındır? Xeyr.)</span></li>
+</ul>
+</section>
+
+<section id="s2">
+<h2><span>2</span>Şəxs əvəzlikləri və yiyəlik sifətləri</h2>
+<div class="rule"><b class="t">İzah.</b> “Mənim, sənin, onun” sözləri ingilis dilində ayrıca işlənir və həmişə <b>isimdən əvvəl</b> gəlir. Seçim <b>sahibdən</b> asılıdır, əşyadan yox: kişinin kitabı <em>his book</em>, qadının kitabı <em>her book</em>.</div>
+<table><tr><th>Əvəzlik</th><th>Yiyəlik sifəti</th><th>Tərcümə</th></tr>
+<tr><td>I</td><td>my</td><td>mənim</td></tr>
+<tr><td>you</td><td>your</td><td>sənin / sizin</td></tr>
+<tr><td>he</td><td>his</td><td>onun (kişi)</td></tr>
+<tr><td>she</td><td>her</td><td>onun (qadın)</td></tr>
+<tr><td>it</td><td>its</td><td>onun (əşya, heyvan)</td></tr>
+<tr><td>we</td><td>our</td><td>bizim</td></tr>
+<tr><td>they</td><td>their</td><td>onların</td></tr></table>
+<p>Bir şəxsin sahibliyini bildirmək üçün isimin sonuna <b>’s</b> əlavə edirik: <em>Leyla’s bag</em> (Leylanın çantası).</p>
+<h3>Nümunələr</h3>
+<ul>
+<li><b>My name is Aysel.</b> <span>(Mənim adım Ayseldir.)</span></li>
+<li><b>This is your phone.</b> <span>(Bu sənin telefonundur.)</span></li>
+<li><b>Tural is my brother. His job is easy.</b> <span>(Tural qardaşımdır. Onun işi asandır.)</span></li>
+<li><b>Where is her bag?</b> <span>(Onun çantası haradadır?)</span></li>
+<li><b>Their house is big.</b> <span>(Onların evi böyükdür.)</span></li>
+<li><b>It is Nigar’s book.</b> <span>(Bu Nigarın kitabıdır.)</span></li>
+</ul>
+</section>
+
+<section id="s3">
+<h2><span>3</span>Artikllər: a / an / the</h2>
+<div class="rule"><b class="t">İzah.</b> Azərbaycan dilində artikl yoxdur, ingilis dilində isə isimdən əvvəl çox vaxt artikl işlənir.</div>
+<p><b>a / an</b> “bir” mənasını verir və yalnız <b>tək sayda</b> isimlə işlənir. Samitlə başlayan sözdən əvvəl <em>a</em>, saitlə başlayan sözdən əvvəl <em>an</em> yazılır. Qayda yazıya yox, <b>səsə</b> görə işləyir: <em>an hour</em> (h səssizdir), <em>a university</em> (ilk səs “yu” kimidir).</p>
+<p><b>the</b> artıq məlum olan və ya tək olan şeyi bildirir: <em>the sun, the door</em>. Cəm isimlərlə ümumi fikir deyəndə artikl işlənmir: <em>I like dogs.</em></p>
+<h3>Nümunələr</h3>
+<ul>
+<li><b>I have a car.</b> <span>(Mənim maşınım var.)</span></li>
+<li><b>She eats an apple every day.</b> <span>(O, hər gün alma yeyir.)</span></li>
+<li><b>He is an engineer.</b> <span>(O, mühəndisdir.)</span></li>
+<li><b>I see a dog. The dog is big.</b> <span>(Bir it görürəm. İt böyükdür.)</span></li>
+<li><b>Open the window, please.</b> <span>(Pəncərəni aç, xahiş edirəm.)</span></li>
+</ul>
+</section>
+
+</div></main>
+
+<div id="hint">Mətni seç və ya nümunə sətrinə toxun</div>
+<div id="bar" role="toolbar" aria-label="Marker">
+<button id="tog" aria-pressed="false">Marker</button>
+<button class="c on" data-c="y" style="background:#ffe45e" aria-label="Sarı"></button>
+<button class="c" data-c="g" style="background:#8ff0b5" aria-label="Yaşıl"></button>
+<button class="c" data-c="p" style="background:#ffb3d9" aria-label="Çəhrayı"></button>
+<button class="c" data-c="b" style="background:#9fd3ff" aria-label="Mavi"></button>
+<button id="clr">Təmizlə</button>
+</div>
+
+<script>
+(function(){
+var K='a1gram-v2:',BL='p,li,td,th,h2,h3,.rule',on=false,col='y',L=document.getElementById('lessons'),t;
+var secs=L.querySelectorAll('section');
+function tx(b){return b.textContent.slice(0,30)}
+function locate(b,o){var w=document.createTreeWalker(b,4),n,c=0;while(n=w.nextNode()){var l=n.nodeValue.length;if(o<=c+l)return[n,o-c];c+=l}return null}
+function save(el){var s=el.closest('section');if(!s)return;var bs=[].slice.call(s.querySelectorAll(BL)),d=[];
+ s.querySelectorAll('mark').forEach(function(m){var b=m.closest(BL);if(!b)return;var r=document.createRange();r.setStart(b,0);r.setEndBefore(m);d.push({b:bs.indexOf(b),p:tx(b),s:r.toString().length,l:m.textContent.length,c:m.className.slice(2)})});
+ try{localStorage.setItem(K+s.id,JSON.stringify(d))}catch(e){}}
+secs.forEach(function(s){var d=[];try{d=JSON.parse(localStorage.getItem(K+s.id)||'[]')}catch(e){}
+ var bs=[].slice.call(s.querySelectorAll(BL));
+ d.forEach(function(x){var b=bs[x.b];if(!b||tx(b)!==x.p)b=bs.filter(function(y){return tx(y)===x.p})[0];if(!b)return;
+  var a=locate(b,x.s),z=locate(b,x.s+x.l);if(!a||!z)return;
+  var r=document.createRange();r.setStart(a[0],a[1]);r.setEnd(z[0],z[1]);var m=document.createElement('mark');m.className='m-'+x.c;m.appendChild(r.extractContents());r.insertNode(m)})});
+function mk(){var m=document.createElement('mark');m.className='m-'+col;return m}
+function blk(n){return(n.nodeType===3?n.parentNode:n).closest('p,li,td,th,h2,h3,.rule')}
+function unwrap(m){var p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize();save(p)}
+function wrapSel(){
+ var s=getSelection();if(!on||!s.rangeCount||s.isCollapsed)return false;
+ var r=s.getRangeAt(0);if(!L.contains(r.commonAncestorContainer))return false;
+ var a=blk(r.startContainer),b=blk(r.endContainer);if(!a||a!==b)return false;
+ var m=mk();m.appendChild(r.extractContents());r.insertNode(m);s.removeAllRanges();save(a);return true}
+document.addEventListener('selectionchange',function(){clearTimeout(t);t=setTimeout(wrapSel,500)});
+L.addEventListener('click',function(e){
+ if(!on)return;var s=getSelection();if(s&&!s.isCollapsed)return;
+ var m=e.target.closest('mark');if(m){unwrap(m);return}
+ var li=e.target.closest('li');if(li){var n=mk();while(li.firstChild)n.appendChild(li.firstChild);li.appendChild(n);save(li)}
+});
+var tog=document.getElementById('tog');
+tog.onclick=function(){on=!on;document.body.classList.toggle('mk',on);tog.setAttribute('aria-pressed',on)};
+document.querySelectorAll('.c').forEach(function(b){b.onclick=function(){col=b.dataset.c;document.querySelectorAll('.c').forEach(function(x){x.classList.toggle('on',x===b)});if(!on)tog.click()}});
+document.getElementById('clr').onclick=function(){
+ if(!confirm('Bütün marker izləri silinsin?'))return;
+ L.querySelectorAll('mark').forEach(function(m){var p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m)});
+ L.normalize();secs.forEach(function(s){save(s)})};
+})();
+</script>
+</body>
+</html>
