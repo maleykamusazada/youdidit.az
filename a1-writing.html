@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A1 Writing yoxlama — Youdidit.az</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ff;--paper:#fff;--ink:#1d1b4b;--muted:#6a6891;--line:#dcd8f5;--accent:#6d4cff;--tint:#efeaff;--ok:#16a36a;--okbg:#dff7ea;--no:#d6336c;--nobg:#ffe3ee;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#10102a;--paper:#181840;--ink:#ecebff;--muted:#a3a1cf;--line:#2e2d63;--accent:#9b84ff;--tint:#232256;--okbg:#0f3a2b;--nobg:#4a1530;--ok:#4be0a0;--no:#ff7aa8;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;padding:calc(20px + env(safe-area-inset-top,0px)) 18px calc(40px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:680px;margin:0 auto}
+h1{font:800 26px/1.15 Fraunces,Georgia,serif;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--paper);border-radius:16px;padding:18px 18px;box-shadow:0 0 0 1px var(--line);margin-bottom:14px}
+label{font-weight:700;display:block;margin-bottom:6px}
+select,textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea{min-height:200px;resize:vertical}
+select:focus,textarea:focus,.go:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.rule{border-left:4px solid var(--accent);background:var(--tint);padding:12px 16px;border-radius:0 12px 12px 0;margin:12px 0}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:15px;margin-top:6px}
+.go{display:block;width:100%;margin-top:12px;font:700 17px Figtree,sans-serif;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:14px;cursor:pointer}
+.go:disabled{opacity:.6}
+.score{font:800 52px/1 Fraunces,Georgia,serif}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.row span:first-child{width:110px;font-weight:500}
+.bar{flex:1;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#6d4cff,#3aa0ff)}
+.err{padding:10px 0;border-bottom:1.5px dashed var(--line)}
+.err small{color:var(--muted);display:block}
+.tag{font-size:13px;font-weight:700;color:var(--accent);background:var(--tint);padding:1px 10px;border-radius:99px;margin-right:6px}
+.bad{background:var(--nobg);border-bottom:2px solid var(--no);border-radius:3px}
+.fixed{background:var(--okbg);border-radius:10px;padding:12px 14px;margin-top:6px}
+.hide{display:none}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+h3{font:700 18px Figtree,sans-serif;margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>A1 Writing yoxlama</h1>
+<p class="sub">İnşanı yaz, “Yoxla” düyməsini bas. Səhvlər və bal bir neçə saniyəyə çıxacaq. Hamısı pulsuzdur.</p>
+<div class="card">
+<label for="tp">Mövzu</label><select id="tp"></select>
+<div class="rule" id="task"></div>
+<label for="tx">Yazın</label>
+<textarea id="tx" placeholder="Burada ingilis dilində yaz…" spellcheck="false"></textarea>
+<div class="meta"><span id="wc">0 söz</span><span id="mn"></span></div>
+<button class="go" id="go">Yoxla</button>
+</div>
+<div id="out" class="hide"></div>
+</div>
+<script>
+(function(){
+var TP=[
+{n:"Tanışlıq",t:"Özün haqqında 5-6 cümlə yaz.",s:"My name is… / I am… years old. / I am from… / I am a… / I like…",min:30,v:["name","from","student","teacher","years","old","like","meet"],ex:"My name is Leyla. I am 20 years old. I am from Sumgait. I am a student. I like music and books. Nice to meet you!"},
+{n:"Ailə",t:"Ailən haqqında 6-7 cümlə yaz.",s:"There are… people in my family. / My father is… / My mother is… / I have got…",min:40,v:["family","father","mother","brother","sister","parents","love","there"],ex:"There are four people in my family. My father is a driver. He is forty-eight. My mother is a teacher. She is forty-four. I have got one sister. Her name is Aysel. I love my family."},
+{n:"Gündəlik rejim",t:"Tipik gününü 6-8 cümlə ilə yaz.",s:"I get up at… / Then I… / After that I… / In the evening I… / I go to bed at…",min:45,v:["get","up","breakfast","work","lunch","home","evening","bed","then"],ex:"I get up at seven o’clock. I have breakfast and drink tea. Then I go to work by bus. I have lunch at one. After work I come home. In the evening I watch TV. I go to bed at eleven."},
+{n:"Ev",t:"Otağını və ya evini 6-8 cümlə ilə təsvir et.",s:"I live in… / There is a… in my room. / There are two… / I like my room because…",min:45,v:["live","room","bed","desk","window","there","kitchen","flat","house"],ex:"I live in a flat in Ganja. My room is small, but it is nice. There is a bed and a desk. There is a lamp on the desk. There are two windows. I like my room because it is quiet."},
+{n:"Yemək",t:"Sevdiyin və sevmədiyin yeməklər haqqında 6-7 cümlə yaz.",s:"For breakfast I… / My favourite food is… / I like… / I don’t like… / I drink… every day.",min:45,v:["breakfast","lunch","like","favourite","tea","bread","rice","meat","fruit","drink"],ex:"For breakfast I usually have eggs and bread. I drink tea with lemon. For lunch I eat rice and meat. I like fruit very much. My favourite fruit is grapes. I don’t like fish. I don’t drink coffee."},
+{n:"Hobbi",t:"Həftə sonunu və hobbilərini 6-8 cümlə ilə yaz.",s:"In my free time I like… / I can… / On Saturdays I… / On Sundays I… / I don’t like…",min:45,v:["free","time","like","can","weekend","friends","music","football","read","play"],ex:"In my free time I like reading and listening to music. I can play the guitar. On Saturdays I meet my friends. We play football in the park. On Sundays I help my mother at home. I don’t like cooking, but I like eating!"}];
+var CAT={TYPOS:"Orfoqrafiya",GRAMMAR:"Qrammatika",PUNCTUATION:"Durğu işarəsi",CASING:"Böyük/kiçik hərf",CONFUSED_WORDS:"Qarışdırılan sözlər",COMPOUNDING:"Birləşmə qaydası"};
+var SKIP={STYLE:1,TYPOGRAPHY:1,REDUNDANCY:1,PLAIN_ENGLISH:1,STYLISTIC:1};
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML};
+var tp=$("tp");TP.forEach(function(o,k){var e=document.createElement("option");e.value=k;e.textContent=(k+1)+". "+o.n;tp.appendChild(e)});
+function setTask(){var o=TP[tp.value];$("task").innerHTML="<b>Tapşırıq.</b> "+esc(o.t)+"<br><small style='color:var(--muted)'>Başlanğıclar: "+esc(o.s)+"</small>";$("mn").textContent="Minimum "+o.min+" söz";$("out").classList.add("hide")}
+tp.onchange=setTask;setTask();
+function words(s){return s.trim().split(/\s+/).filter(Boolean)}
+$("tx").oninput=function(){$("wc").textContent=words(this.value).length+" söz"};
+function bar(label,v,m){return"<div class='row'><span>"+label+"</span><div class='bar'><i style='width:"+(v/m*100)+"%'></i></div><b>"+v+"/"+m+"</b></div>"}
+function local(t){var r=[];
+ var A=function(re,fn,cat,msg){var m;while((m=re.exec(t))){var x=fn(m);if(x)r.push({offset:x[0],length:x[1],message:msg,replacements:[{value:x[2]}],rule:{category:{id:cat}}})}};
+ var s3=function(v){v=v.toLowerCase();return v==="go"?"goes":v==="have"?"has":v==="do"?"does":v==="study"?"studies":/(ch|sh|ss|x)$/.test(v)?v+"es":v+"s"};
+ A(/(^|[^\w’'])i(?=[\s.,!?’']|$)/g,function(m){return[m.index+m[1].length,1,"I"]},"CASING","“I” həmişə böyük hərflə yazılır.");
+ A(/(^|[.!?]\s+)([a-z])/g,function(m){return[m.index+m[1].length,1,m[2].toUpperCase()]},"CASING","Cümlə böyük hərflə başlayır.");
+ A(/\b(he|she|it)\s+(go|have|do|like|live|work|study|play|get|eat|drink|watch|read|come|want|speak|visit|love|help|need|know|make)\b/gi,function(m){return[m.index+m[1].length+1,m[2].length,s3(m[2])]},"GRAMMAR","he / she / it ilə fel -s və ya -es alır.");
+ A(/\bI\s+(is|are)\b|\b(?:you|we|they)\s+(is|am)\b|\b(?:he|she|it)\s+(are|am)\b/gi,function(m){var w=m[0].split(/\s+/),p=w[0].toLowerCase();return[m.index+w[0].length+1,w[1].length,p==="i"?"am":/^(he|she|it)$/.test(p)?"is":"are"]},"GRAMMAR","to be feli şəxsə uyğun olmalıdır: I am, he/she/it is, we/you/they are.");
+ A(/\b(dont|doesnt|isnt|arent|cant|didnt|wasnt|havent|hasnt)\b/gi,function(m){return[m.index,m[0].length,m[0].slice(0,-2)+"n’t"]},"PUNCTUATION","Apostrof (’) yazılmalıdır.");
+ A(/\ba\s+([aeiou]\w*)/gi,function(m){return/^(uni|use|eu|one|ur)/i.test(m[1])?0:[m.index,1,"an"]},"GRAMMAR","Saitlə başlayan sözdən əvvəl an işlənir.");
+ A(/\ban\s+([bcdfgjklmnpqrstvwxyz]\w*)/gi,function(m){return[m.index,2,"a"]},"GRAMMAR","Samitlə başlayan sözdən əvvəl a işlənir.");
+ A(/\bI am agree\b/gi,function(m){return[m.index,m[0].length,"I agree"]},"GRAMMAR","“agree” felinin qarşısında am işlənmir.");
+ A(/\bpeople is\b/gi,function(m){return[m.index+7,2,"are"]},"GRAMMAR","people cəm sayılır: people are.");
+ return r.filter(function(a,i){return r.findIndex(function(b){return b.offset===a.offset})===i})}
+function hl(text,ms){var h="",p=0;ms.slice().sort(function(a,b){return a.offset-b.offset}).forEach(function(m){if(m.offset<p)return;h+=esc(text.slice(p,m.offset))+"<span class='bad'>"+esc(text.slice(m.offset,m.offset+m.length))+"</span>";p=m.offset+m.length});return h+esc(text.slice(p))}
+function fix(text,ms){var t=text;ms.filter(function(m){return m.replacements&&m.replacements.length}).sort(function(a,b){return b.offset-a.offset}).forEach(function(m){t=t.slice(0,m.offset)+m.replacements[0].value+t.slice(m.offset+m.length)});return t}
+$("go").onclick=async function(){
+ var o=TP[tp.value],text=$("tx").value.trim(),w=words(text),btn=this;
+ if(w.length<3){alert("Əvvəl bir neçə cümlə yaz.");return}
+ btn.disabled=true;btn.textContent="Yoxlanılır…";
+ var ms=null,loc=false,why="";
+ try{var r=await fetch("https://api.languagetool.org/v2/check",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({text:text,language:"en-US"})});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  var j=await r.json();ms=j.matches.filter(function(m){return !SKIP[m.rule.category.id]})}catch(e){ms=null;why=String(e.message||e)}
+ if(ms===null){ms=local(text);loc=true}
+ btn.disabled=false;btn.textContent="Yoxla";
+ var low=text.toLowerCase(),found=o.v.filter(function(x){return new RegExp("\\b"+x+"\\b").test(low)});
+ var sents=text.split(/[.!?]+/).filter(function(s){return s.trim()}),caps=sents.filter(function(s){return /^[A-Z]/.test(s.trim())}).length;
+ var c=w.length>=o.min*1.3?5:w.length>=o.min?4:w.length>=o.min*.7?3:w.length>=o.min*.4?2:1;
+ var v=found.length>=5?5:found.length>=4?4:found.length>=3?3:found.length>=2?2:1;
+ var f=1+(sents.length>=5)+(caps===sents.length)+/[.!?]$/.test(text)+/\b(and|but|because|then|after that|also|so)\b/i.test(low);
+ var g=null;if(ms){var e=ms.length;g=e===0?5:e<=1?4:e<=3?3:e<=5?2:1}
+ var crit=[["Məzmun",c],["Lüğət",v],["Səlislik",f]],mx=15;if(g!==null){crit.splice(1,0,["Qrammatika",g]);mx=20}
+ var tot=crit.reduce(function(a,b){return a+b[1]},0),pc=tot/mx;
+ var msg=pc>=.8?"Əla iş! Yazın aydın və səliqəlidir. Növbəti mövzuya keç.":pc>=.55?"Yaxşı nəticə! Səhvləri düzəldib bir də yaz, 100% çox yaxındır.":"Yaxşı başlanğıc! Nümunə yazıya baxıb yenidən cəhd et, hər yazı səni irəli aparır.";
+ var key="a1w:"+tp.value,prev="";try{prev=localStorage.getItem(key)||"";localStorage.setItem(key,tot+"/"+mx)}catch(e2){}
+ var h="<div class='card'><div class='score'>"+tot+" / "+mx+"</div><p><b>"+msg+"</b></p>"+(prev?"<p class='sub'>Əvvəlki cəhdin: "+prev+"</p>":"")+crit.map(function(x){return bar(x[0],x[1],5)}).join("")+"</div>";
+ if(loc)h+="<div class='card'><b>Qeyd.</b> Onlayn qrammatika yoxlaması qoşulmadı ("+esc(why)+"). Əvəzində daxili yoxlama işlədi: o, ən çox rast gəlinən A1 səhvlərini tapır, amma onlayn qədər dəqiq deyil.</div>";
+ {h+="<div class='card'><h3>"+(ms.length?"Tapılan səhvlər ("+ms.length+")":"Heç bir səhv tapılmadı. Əla!")+"</h3><div>"+hl(text,ms)+"</div>";
+  ms.forEach(function(m){var cat=CAT[m.rule.category.id]||"Qeyd",rp=m.replacements&&m.replacements[0]?m.replacements[0].value:"";
+   h+="<div class='err'><span class='tag'>"+cat+"</span><b>"+esc(text.substr(m.offset,m.length))+"</b>"+(rp?" → <b style='color:var(--ok)'>"+esc(rp)+"</b>":"")+"<small>"+esc(m.message)+"</small></div>"});
+  if(ms.length)h+="<h3 style='margin-top:14px'>Düzəldilmiş variant</h3><div class='fixed'>"+esc(fix(text,ms))+"</div>";h+="</div>"}
+ h+="<div class='card'><h3>Mövzu sözləri</h3>İşlətdiyin: "+(found.length?found.map(esc).join(", "):"yoxdur")+"<br><span class='sub'>Cəhd et: "+o.v.filter(function(x){return found.indexOf(x)<0}).map(esc).join(", ")+"</span><details><summary>Nümunə yazıya bax</summary><p><i>"+esc(o.ex)+"</i></p></details></div>";
+ var out=$("out");out.innerHTML=h;out.classList.remove("hide");out.scrollIntoView({behavior:"smooth"})};
+})();
+</script>
+</body>
+</html>
