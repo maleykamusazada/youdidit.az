@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A2 qrammatika testi (Cambridge A2 Key) — Youdidit.az</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ff;--paper:#fff;--ink:#1d1b4b;--muted:#6a6891;--line:#dcd8f5;--accent:#6d4cff;--tint:#efeaff;--ok:#16a36a;--okbg:#dff7ea;--no:#d6336c;--nobg:#ffe3ee;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#10102a;--paper:#181840;--ink:#ecebff;--muted:#a3a1cf;--line:#2e2d63;--accent:#9b84ff;--tint:#232256;--okbg:#0f3a2b;--nobg:#4a1530;--ok:#4be0a0;--no:#ff7aa8;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;min-height:100vh;padding:calc(20px + env(safe-area-inset-top,0px)) 18px calc(30px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:640px;margin:0 auto}
+h1{font:800 26px/1.15 Fraunces,Georgia,serif;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--muted);margin-bottom:8px}
+.lv{font-weight:700;padding:2px 12px;border-radius:99px;background:var(--tint);color:var(--accent)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6d4cff,#3aa0ff);transition:width .3s}
+.boost{background:var(--tint);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 10px 10px 0;margin-bottom:16px;font-weight:500}
+.card{background:var(--paper);border-radius:16px;padding:22px 20px;box-shadow:0 0 0 1px var(--line)}
+.q{font:700 21px/1.4 Figtree,sans-serif;margin:0 0 18px}
+.bl{display:inline-block;width:64px;border-bottom:3px solid var(--accent);margin:0 3px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible,.go:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.no{background:var(--nobg);border-color:var(--no)}
+.fb{margin-top:6px;padding:14px 16px;border-radius:12px;font-size:16px}
+.fb.ok{background:var(--okbg)}
+.fb.no{background:var(--nobg)}
+.fb b{display:block;margin-bottom:2px}
+.fb a{color:var(--accent);font-weight:700}
+.go{display:block;width:100%;margin-top:14px;font:700 17px Figtree,sans-serif;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:14px;cursor:pointer}
+.score{font:800 56px/1 Fraunces,Georgia,serif;margin:6px 0}
+.weak{padding-left:20px;margin:8px 0 0}
+.weak li{margin-bottom:6px}
+.weak a{color:var(--accent);font-weight:600}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>A2 qrammatika testi (Cambridge A2 Key)</h1>
+<p class="sub" id="sub">25 sual, asandan çətinə. Hər cəhddə suallar dəyişir.</p>
+<div class="card hide" id="stats" style="margin-bottom:14px;font-size:15px;padding:14px 16px"></div>
+<div id="quiz">
+<div class="top"><span id="no"></span><span class="lv" id="lv"></span></div>
+<div class="bar"><i id="pg"></i></div>
+<div class="boost" id="boost"></div>
+<div class="card"><p class="q" id="qt"></p><div id="ops"></div><div id="fb"></div><button class="go hide" id="nx">Növbəti</button></div>
+</div>
+<div id="res" class="card hide"></div>
+</div>
+<script>
+(function(){
+// [səviyyə (1 asan, 2 orta, 3 çətin), mövzu, sual, düzgün cavab, səhv1, səhv2, səhv3]
+var B=[
+[1,1,"She ___ to school every day.","goes","is going","go","going"],
+[1,2,"I ___ to the cinema yesterday.","went","go","goed","am going"],
+[1,4,"I think it ___ rain tomorrow.","will","going","does","is"],
+[1,6,"My brother is ___ than me.","taller","more tall","tallest","tall"],
+[1,7,"How ___ water do you drink?","much","many","few","a few"],
+[1,8,"You ___ wear a seatbelt in the car.","must","musts","must to","have"],
+[1,11,"My birthday is ___ June.","in","on","at","to"],
+[1,14,"This pen is ___. (mənim)","mine","my","me","I"],
+[1,5,"I have never ___ sushi.","eaten","ate","eat","eating"],
+[1,17,"The letter ___ yesterday.","was sent","sent","is sent","was send"],
+[1,15,"___ do you live?","Where","Who","When","How"],
+[1,22,"She has ___ umbrella.","an","a","some","any"],
+[1,23,"5:30 is ___.","half past five","half to five","quarter past five","five half"],
+[1,19,"Please turn ___ the TV.","on","at","for","to"],
+[1,3,"I ___ TV when you called.","was watching","watched","am watching","watching"],
+[2,1,"Look! The baby ___.","is sleeping","sleeps","sleep","slept"],
+[2,1,"I ___ this answer.","know","am knowing","knowing","to know"],
+[2,2,"Did you ___ the news yesterday?","see","saw","seen","seeing"],
+[2,2,"He ___ me last night.","didn’t call","didn’t called","not called","doesn’t call"],
+[2,3,"While I ___, my brother was cooking.","was studying","studied","am studying","study"],
+[2,4,"We ___ to Istanbul next week. (biletlər alınıb)","are flying","fly","will to fly","flew"],
+[2,5,"I ___ lived here for five years.","have","am","did","was"],
+[2,5,"She has ___ left.","just","yesterday","ago","last week"],
+[2,6,"This is the ___ film I have ever seen.","best","better","most good","goodest"],
+[2,6,"He isn’t as ___ as his brother.","tall","taller","tallest","more tall"],
+[2,7,"I have ___ friends in this city. (az, demək olar yox)","few","a few","a little","little"],
+[2,8,"You ___ smoke here. It’s forbidden.","mustn’t","don’t have to","shouldn’t to","can’t to"],
+[2,8,"I’m ill. I ___ go to the doctor.","should","shoulds","should to","am should"],
+[2,9,"She sings ___.","beautifully","beautiful","beauty","beautifuly"],
+[2,10,"He decided ___ abroad.","to study","studying","study","for study"],
+[2,11,"We walked ___ the park. (içindən keçərək)","through","across to","between","at"],
+[2,12,"If you ___ hard, you will pass.","study","will study","studied","studies"],
+[2,13,"The woman ___ lives here is a nurse.","who","which","where","what"],
+[2,14,"Is this your pen? — No, it’s ___.","hers","her","she","herself"],
+[2,15,"___ does the film start?","What time","How long","How far","How much"],
+[2,16,"I ___ play tennis when I was young.","used to","use to","was used","used"],
+[2,17,"Cars ___ in this factory.","are made","make","are make","made"],
+[2,18,"The lesson was very ___.","boring","bored","bore","bores"],
+[2,20,"I’ll call you when I ___ home.","get","will get","got","am going to get"],
+[2,21,"___ I carry your bag? (təklif)","Shall","Do","Are","Did"],
+[3,1,"My sister usually ___ tea, but today she ___ coffee.","drinks / is drinking","is drinking / drinks","drink / drinking","drinks / drinks"],
+[3,1,"We ___ dinner at the moment.","are having","have","has","having"],
+[3,1,"He ___ English at university these days.","is studying","studies","study","studied"],
+[3,2,"Where ___ you buy that jacket?","did","do","were","have"],
+[3,2,"I ___ a great film last night.","saw","have seen","was seeing","see"],
+[3,3,"What ___ you doing at 8 o’clock last night?","were","was","did","are"],
+[3,3,"When I ___ him, he was waiting at the station.","saw","was seeing","see","have seen"],
+[3,3,"It ___ when we left the house.","was raining","rained","is raining","rains"],
+[3,4,"Look at those black clouds! It ___ rain.","is going to","will to","is go to","rains"],
+[3,4,"I’m cold. I ___ close the window. (ani qərar)","will","am going","closing","did"],
+[3,4,"She ___ be late. She promised.","won’t","isn’t","doesn’t","wasn’t"],
+[3,5,"Have you ___ been to Paris?","ever","yesterday","ago","last"],
+[3,5,"She ___ in London since 2018.","has lived","lived","is living","lives"],
+[3,5,"He hasn’t finished his homework ___.","yet","already","just","ago"],
+[3,2,"We ___ to the cinema last Saturday.","went","have been","have gone","go"],
+[3,6,"Baku is one of the ___ cities in the region.","biggest","bigger","most big","bigest"],
+[3,6,"My phone is ___ than yours.","more expensive","expensiver","most expensive","more expensiver"],
+[3,6,"This exam was ___ than the last one.","easier","more easy","easyer","most easy"],
+[3,7,"There are too ___ cars in the city.","many","much","little","a little"],
+[3,7,"I don’t have ___ money to buy a car.","enough","too","many","few"],
+[3,8,"You ___ pay. It’s free. (məcbur deyilsən)","don’t have to","mustn’t","shouldn’t to","can’t to"],
+[3,8,"___ you open the window, please? (nəzakətli)","Could","Must","Do","Are"],
+[3,8,"She ___ get up early on Sundays. (məcburi deyil)","doesn’t have to","mustn’t","isn’t have to","don’t have to"],
+[3,9,"He drives very ___.","carefully","careful","care","carefulness"],
+[3,9,"She speaks English very ___.","well","good","goodly","best"],
+[3,10,"I enjoy ___ to music.","listening","to listen","listen","listened"],
+[3,10,"She wants ___ a doctor.","to be","being","be","been"],
+[3,10,"I went to the bank ___ some money.","to get","for get","getting","get"],
+[3,11,"The bank is ___ the post office and the school.","between","opposite to","through","across"],
+[3,11,"I’m interested ___ music.","in","on","at","for"],
+[3,11,"We waited ___ six o’clock.","until","since","during","for"],
+[3,12,"I stayed at home ___ it was raining.","because","so","although","but"],
+[3,12,"___ he was ill, he went to work.","Although","Because","So","If"],
+[3,12,"If it ___ tomorrow, we will stay at home.","rains","will rain","rained","is raining"],
+[3,13,"This is the restaurant ___ we had dinner.","where","who","which","what"],
+[3,13,"The book ___ I read was interesting.","that","who","where","whose"],
+[3,14,"He cut ___ while cooking.","himself","him","his","itself"],
+[3,14,"I don’t know ___ about this city.","anything","nothing","something","nobody"],
+[3,15,"___ did you go on holiday with?","Who","Whose","Which","Where"],
+[3,15,"___ often do you go to the gym?","How","What","When","Which"],
+[3,16,"She ___ live in a village, but now she lives in the city.","used to","use to","was use to","is used to"],
+[3,17,"The Taj Mahal ___ in the 17th century.","was built","built","is built","has built"],
+[3,17,"Spanish ___ in many countries.","is spoken","speaks","is speak","was speaking"],
+[3,18,"I’m very ___ in history.","interested","interesting","interest","interests"],
+[3,19,"I’m ___ my glasses. Have you seen them?","looking for","looking at","looking after","looking up"],
+[3,19,"She ___ her little sister while mum is at work.","looks after","looks for","looks at","looks up"],
+[3,20,"I’ll wait here ___ you finish.","until","during","since","for"],
+[3,20,"If you mix red and blue, you ___ purple.","get","will getting","got","are get"],
+[3,22,"I have two brothers. ___ of them live in Baku.","Both","Every","Each","Another"],
+[3,23,"He was born ___ 12th March 1995.","on","in","at","by"]
+];
+var T={1:["Present Simple və Continuous","Vərdiş üçün Simple, indi baş verən iş üçün Continuous; know, like, want kimi fellər Continuous-da işlənmir."],
+2:["Past Simple","Keçmişdə bitmiş iş: -ed və ya qaydasız forma; mənfi və sualda did + sadə fel."],
+3:["Past Continuous","was/were + -ing: keçmişdə davam edən iş; when qısa, while uzun iş ilə işlənir."],
+4:["Gələcək zaman","will: ani qərar və söz; going to: plan və əlamətə əsaslanan proqnoz; Present Continuous: dəqiq görüş."],
+5:["Present Perfect","have/has + participle: təcrübə, nəticə, müddət (for/since); dəqiq vaxt sözü ilə işlənmir."],
+6:["Müqayisə dərəcələri","Qısa sifət +er/est, uzun sifət more/most; good → better → best; more taller deyilmir."],
+7:["Kəmiyyət sözləri","Sayılan: many, a few; sayılmayan: much, a little; enough isimdən əvvəl gəlir."],
+8:["Modal fellər","Modal + sadə fel; mustn’t qadağa, don’t have to məcburi deyil; should məsləhət."],
+9:["Zərflər","Zərf feli dəqiqləşdirir (-ly); good sifətinin zərfi well-dir."],
+10:["to + fel və fel + -ing","want/decide/hope + to; enjoy/finish/mind + -ing; məqsəd üçün to + fel."],
+11:["Önlüklər","in ay/il, on gün/tarix, at saat; interested in; until …-a qədər; I go home (to yox)."],
+12:["Bağlayıcılar və birinci şərt","because səbəb, so nəticə, although …-sa da; if hissəsində will işlənmir."],
+13:["Nisbi əvəzliklər","who adam, which əşya, where yer, that hər ikisi."],
+14:["Əvəzliklər","mine/yours isimsiz; myself/himself dönüşlü; anything mənfidə, bir cümlədə yalnız bir inkar."],
+15:["Sual formaları","Mübtəda sualında did yoxdur; how often, how long, what time."],
+16:["Used to","used to + fel: artıq olmayan keçmiş vərdiş; mənfi və sualda use to."],
+17:["Məchul növ","be + participle: is made, was built; icraçı by ilə göstərilir."],
+18:["-ed / -ing sifətləri","-ed hiss (bored), -ing səbəb (boring); good at, afraid of, interested in."],
+19:["Frasal fellər","turn on, look for, look after; əvəzlik araya düşür: turn it on."],
+20:["Zero conditional və zaman bağlayıcıları","If + present, present (həqiqət); when/until/before sonrası will işlənmir."],
+21:["Təklif, xahiş, icazə","Shall I…? təklif, Could you…? xahiş, Can I…? icazə, How about + -ing."],
+22:["Artikllər və təyinedicilər","a/an tək; every + tək isim; both/all cəm; another tək, other cəm."],
+23:["Say, tarix, saat","on + tarix, in + il, at + saat; quarter past, half past."]};
+var LV=[0,5,8,12],LN=["","Asan","Orta","Çətin"];
+var OKM=["Əla! Belə davam et.","Düzdür! Beynin yaxşı işləyir.","Bəli! Bu mövzunu bilirsən.","Super! Hər düzgün cavab səni irəli aparır."];
+var NOM=["Narahat olma, səhv öyrənmənin bir hissəsidir. Qaydanı oxu, növbəti sual sənindir.","Bu dəfə olmadı, amma indi bu qaydanı bilirsən. İrəli!","Hər usta bir vaxt səhv edib. Davam et, sən bacarırsan."];
+var BOOST={0:"Başlayırıq! Hər sual səni irəli aparır.",8:"Üçdə bir keçildi. Sürəti saxla!",16:"Finişə az qalıb, dayanma!",22:"Son addımlar. Sən bacarırsan!"};
+var $=function(i){return document.getElementById(i)};
+var sh=function(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a};
+var rnd=function(a){return a[Math.floor(Math.random()*a.length)]};
+var seen=[],S={h:[],m:{}};
+try{seen=JSON.parse(localStorage.getItem("a2t")||"[]");S=JSON.parse(localStorage.getItem("a2s")||"null")||S}catch(e){}
+function sv(){try{localStorage.setItem("a2t",JSON.stringify(seen));localStorage.setItem("a2s",JSON.stringify(S))}catch(e){}}
+var q,i,score,wrong;
+function pick(mode){var out=[];
+ if(mode==="miss"){B.forEach(function(x,n){if(S.m[n])out.push({x:x,n:n})});
+  return sh(out).slice(0,25).sort(function(a,b){return a.x[0]-b.x[0]})}
+ var rk=function(o){return S.m[o.n]?0:seen.indexOf(o.n)>-1?2:1};
+ for(var l=1;l<=3;l++){var pool=[];B.forEach(function(x,n){if(x[0]===l)pool.push({x:x,n:n})});
+  pool=sh(pool).sort(function(a,b){return rk(a)-rk(b)});
+  out=out.concat(pool.slice(0,LV[l]))}
+ return out}
+function stats(){var h=S.h,mc={},tot=0,el=$("stats");
+ Object.keys(S.m).forEach(function(n){tot++;var t=B[n][1];mc[t]=(mc[t]||0)+1});
+ if(!h.length){el.classList.add("hide");return}
+ var best=Math.max.apply(null,h.map(function(a){return a.s/a.n})),last=h[h.length-1];
+ var tp=Object.keys(mc).sort(function(a,b){return mc[b]-mc[a]}).slice(0,3).map(function(t){return T[t][0]}).join(", ");
+ el.classList.remove("hide");
+ el.innerHTML="Cəhd sayı: <b>"+h.length+"</b> · Son nəticə: <b>"+last.s+"/"+last.n+"</b> · Ən yaxşı: <b>"+Math.round(best*100)+"%</b><br>"+(tot?"Təkrar lazım olan sual: <b>"+tot+"</b>. Ən çox: "+tp:"Təkrarlanacaq səhv qalmayıb. Əla!")}
+function start(mode){q=pick(mode);if(!q.length){mode=0;q=pick()}
+ if(mode!=="miss")seen=q.map(function(o){return o.n});
+ $("sub").textContent=mode==="miss"?"Əvvəl səhv etdiyin suallar. Düzgün cavab verdikcə siyahıdan çıxır.":"25 sual, asandan çətinə. Hər cəhddə suallar dəyişir.";
+ sv();i=0;score=0;wrong=[];$("quiz").classList.remove("hide");$("res").classList.add("hide");stats();show()}
+function show(){var x=q[i].x,ops=sh(x.slice(3));
+ $("no").textContent="Sual "+(i+1)+" / "+q.length;$("lv").textContent=LN[x[0]];
+ $("pg").style.width=(i/q.length*100)+"%";
+ $("boost").textContent=BOOST[i]||$("boost").textContent;if(BOOST[i]===undefined&&!$("boost").textContent)$("boost").textContent=BOOST[0];
+ $("qt").innerHTML=x[2].replace("___",'<span class="bl"></span>');
+ $("fb").innerHTML="";$("nx").classList.add("hide");$("nx").textContent=i===q.length-1?"Nəticəni gör":"Növbəti";
+ var box=$("ops");box.innerHTML="";
+ ops.forEach(function(t){var b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=function(){answer(b,t)};box.appendChild(b)})}
+function answer(btn,t){var x=q[i].x,good=t===x[3],n=q[i].n;
+ if(good)delete S.m[n];else S.m[n]=(S.m[n]||0)+1;sv();
+ [].forEach.call($("ops").children,function(b){b.disabled=true;if(b.textContent===x[3])b.classList.add("ok")});
+ var f=$("fb");
+ if(good){score++;btn.classList.add("ok");f.className="fb ok";f.innerHTML="<b>"+rnd(OKM)+"</b>"}
+ else{btn.classList.add("no");wrong.push(x[1]);var m=T[x[1]];f.className="fb no";
+  f.innerHTML="<b>Düzgün cavab: "+x[3]+"</b>Mövzu: <b style='display:inline'>"+m[0]+"</b><br>"+m[1]+"<br><br>"+rnd(NOM)+" <a href='a2-grammar.html#u"+x[1]+"' target='_blank'>Bölməyə bax</a>"}
+ $("nx").classList.remove("hide")}
+$("nx").onclick=function(){i++;if(i<q.length)show();else finish()};
+function finish(){$("quiz").classList.add("hide");var r=$("res");r.classList.remove("hide");
+ S.h.push({d:Date.now(),s:score,n:q.length});if(S.h.length>50)S.h.shift();sv();stats();
+ var pc=score/q.length,mt=Object.keys(S.m).length;
+ var msg=pc>=.88?"Möhtəşəm! A2 qrammatikasını ustalıqla bilirsən. Növbəti səviyyəyə hazırsan.":pc>=.68?"Əla nəticə! Bir az təkrarla, 100%-ə çox yaxınsan.":pc>=.48?"Yaxşı başlanğıc! Səhv etdiyin mövzulara bax və yenidən cəhd et, hər cəhdlə güclənirsən.":"Hər usta bir vaxt yeni başlayıb. Mövzuları oxu və yenidən yoxla, irəliləyəcəksən.";
+ var u=wrong.filter(function(v,k){return wrong.indexOf(v)===k}),h="<p class='sub'>Nəticən</p><div class='score'>"+score+" / "+q.length+"</div><div class='bar'><i style='width:"+(score/q.length*100)+"%'></i></div><p><b>"+msg+"</b></p>";
+ if(u.length){h+="<p>Təkrarlamalı mövzular:</p><ul class='weak'>"+u.map(function(t){return"<li><a href='a2-grammar.html#u"+t+"' target='_blank'>"+T[t][0]+"</a></li>"}).join("")+"</ul>"}
+ h+="<button class='go' id='again'>Yeni suallarla yenidən başla</button>";
+ if(mt)h+="<button class='go' id='miss' style='background:var(--ink);color:var(--bg)'>Səhvlərimi təkrarla ("+mt+")</button>";
+ r.innerHTML=h;$("again").onclick=function(){start()};if(mt)$("miss").onclick=function(){start("miss")};window.scrollTo(0,0)}
+start();
+})();
+</script>
+</body>
+</html>
