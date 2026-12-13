@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A2 Key sınaq imtahanı (Cambridge formatı) — Youdidit.az</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050713;--card:#0d1128;--w:#f8f7ff;--m:#a6adcd;--b:rgba(255,255,255,.12);--ac:#9d76ff;--ok:#4be0a0;--no:#ff7aa8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 10% 0%,rgba(118,81,255,.16),transparent 32%),var(--bg);color:var(--w);font:16px/1.65 Inter,system-ui,sans-serif;padding-bottom:40px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{padding:calc(28px + env(safe-area-inset-top,0px)) 0 12px}header a{color:var(--m);font-size:13px;text-decoration:none}
+h1{font:800 clamp(24px,6vw,34px)/1.15 Sora,sans-serif;letter-spacing:-1px;margin:8px 0 6px}.sub{color:var(--m);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:rgba(5,7,19,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--b);padding:10px 0;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;font:600 14px Inter;color:var(--m);background:rgba(255,255,255,.05);border:1px solid var(--b);border-radius:99px;padding:8px 16px;cursor:pointer}
+nav button.on{color:#fff;background:linear-gradient(135deg,#6b52ff,#a34eff);border-color:transparent}
+.card{background:var(--card);border:1px solid var(--b);border-radius:18px;padding:20px 18px;margin:16px 0}
+h3{font:800 18px Sora,sans-serif;margin-bottom:4px}.ins{color:var(--m);font-size:14px;margin-bottom:14px;font-style:italic}
+.txt{background:rgba(255,255,255,.04);border:1px solid var(--b);border-radius:12px;padding:14px;margin-bottom:16px}
+.sign{display:inline-block;border:2px solid #fff;border-radius:6px;padding:6px 12px;font-weight:700;letter-spacing:.3px}
+.q{margin-bottom:18px}.q>p{font-weight:600;margin-bottom:8px}
+.q label{display:block;border:2px solid var(--b);border-radius:12px;padding:9px 14px;margin-bottom:7px;cursor:pointer}
+.q input{margin-right:10px;accent-color:#a34eff}
+.q label.ok{border-color:var(--ok);background:rgba(75,224,160,.12)}.q label.no{border-color:var(--no);background:rgba(255,122,168,.12)}
+.pl,.go{font:700 14px Inter;color:#fff;background:linear-gradient(135deg,#5d55ff,#a84fff);border:0;border-radius:12px;padding:8px 14px;cursor:pointer}
+.go{display:block;width:100%;padding:14px;font-size:15px;border-radius:14px}
+.res{margin:16px 0;padding:18px;border-radius:16px;background:rgba(157,118,255,.12);border:1px solid rgba(157,118,255,.35)}
+.res b.s{font:800 34px Sora;display:block}
+textarea{width:100%;min-height:150px;font:inherit;color:inherit;background:rgba(255,255,255,.04);border:2px solid var(--b);border-radius:12px;padding:12px}
+.meta{color:var(--m);font-size:13px;margin:6px 0 12px}
+details{margin-top:10px;border:1px solid var(--b);border-radius:12px;padding:10px 14px}summary{cursor:pointer;font-weight:600;color:var(--ac)}
+ul{padding-left:20px}li{margin:4px 0}.ck label{display:block;margin:6px 0}
+.hide{display:none}em{font-style:normal;font-weight:700;color:#c9b6ff}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+</style></head><body>
+<header><div class="wrap"><a href="a1.html">← İngilis dili kursu</a><h1>A2 Key sınaq imtahanı</h1><p class="sub">Cambridge A2 Key formatında. Reading, Listening, Writing, Speaking. Nəticə rəsmi bal deyil, hazırlığını ölçən təxmini göstəricidir.</p></div></header>
+<nav><div class="wrap" id="tb"></div></nav>
+<main class="wrap" id="mn"></main>
+<script>
+(function(){
+var T=[["Reading","r"],["Listening","l"],["Writing","w"],["Speaking","s"]];
+// sual: [mətn, [A,B,C], düzgün indeks, (dialoq), (lövhə=1)]
+var P={r:[
+{t:"Reading Part 1",i:"Questions 1–5. Which notice (A, B or C) says this? Choose the correct answer.",qs:[
+["Parking for customers only",["Only shop customers can park here.","Parking here is free for everyone.","You must leave your car here all day."],0,0,1],
+["Please turn off your phone during the film",["You can’t use your phone in the cinema.","Phones are sold in the cinema.","You must call before the film."],0,0,1],
+["Swimming pool closed on Mondays",["It is closed one day each week.","It is open every day.","It is open only on Mondays."],0,0,1],
+["CAUTION! Wet floor",["The floor is slippery.","The floor is being painted.","Nobody can come in."],0,0,1],
+["Back in 10 minutes",["The shop will open again soon.","The shop is closed all day.","The shop opens in ten days."],0,0,1]]},
+{t:"Reading Part 3",i:"Questions 6–10. Read the article and choose the correct answer.",tx:"<b>My weekend in Istanbul</b><br>Last weekend I visited Istanbul with my sister Nigar. We flew there on Friday evening and stayed in a small hotel near the sea. On Saturday we walked around the old city and visited a famous mosque. We had lunch in a little cafe. In the afternoon it started to rain, so we went shopping. Nigar bought a blue scarf for her friend. On Sunday we took a boat trip along the river. It was cold, but the views were beautiful. I’m very tired, but I want to go again next year.",qs:[
+["How did they travel to Istanbul?",["by plane","by bus","by train"],0],
+["Where did they stay?",["with friends","near the sea","in a big hotel"],1],
+["What did they do when it rained?",["visited a mosque","went shopping","took a boat trip"],1],
+["Why did Nigar buy a scarf?",["for herself","for a friend","for her mother"],1],
+["What does the writer want to do next year?",["stay at home","visit another city","go to Istanbul again"],2]]},
+{t:"Reading Part 4",i:"Questions 11–16. Read the text and choose the correct word for each space.",tx:"My name <em>(11)</em> Tural and I <em>(12)</em> from Baku. I live <em>(13)</em> a flat with my parents. Every morning I get up <em>(14)</em> seven o’clock. After breakfast I go to university <em>(15)</em> bus. I study English <em>(16)</em> I want to work abroad.",qs:[
+["(11)",["is","am","are"],0],["(12)",["am","is","are"],0],["(13)",["in","on","at"],0],["(14)",["at","in","on"],0],["(15)",["by","with","in"],0],["(16)",["because","so","but"],0]]}],
+l:[{t:"Listening Part 1",i:"Questions 17–21. You will hear five short conversations. Press Play and choose the correct answer. (Her söhbəti 2 dəfə dinləyə bilərsən.)",qs:[
+["What time will they meet?",["6.30","7.00","7.30"],1,"What time does the film start?|At half past seven.|Then let’s meet at seven, outside the cinema."],
+["How much is the cheaper jacket?",["£20","£30","£10"],0,"Excuse me, how much is this jacket?|It’s thirty pounds.|That’s too expensive. Have you got a cheaper one?|Yes, this one is twenty pounds."],
+["Why is Tom not at home?",["He is working.","He is at the gym.","He is at school."],1,"Is Tom at home?|No, he’s at the gym. He usually goes on Tuesdays and Thursdays.|Oh, I forgot. I’ll call him tomorrow."],
+["What does the woman want to drink?",["coffee with sugar","tea with milk","coffee with milk"],2,"Would you like tea or coffee?|Coffee, please, with milk but no sugar."],
+["How is the man going to work today?",["by bus","on foot","by car"],1,"How do you get to work?|I usually take the bus, but today I’m walking because the weather is nice."]]}]};
+var $=function(i){return document.getElementById(i)},mn=$("mn"),cur="r",n0;
+function paper(k){var n=11-6,c=0,h="<div id='p"+k+"'>";
+ if(k==="r")c=0;else c=16;
+ P[k].forEach(function(p,pi){h+="<div class='card'><h3>"+p.t+"</h3><p class='ins'>"+p.i+"</p>"+(p.tx?"<div class='txt'>"+p.tx+"</div>":"");
+  p.qs.forEach(function(q,qi){c++;var id=k+pi+"_"+qi;h+="<div class='q' data-a='"+q[2]+"'><p>"+c+". "+(q[4]?"<span class='sign'>"+q[0]+"</span>":q[0])+(q[3]?" <button class='pl' data-d=\""+q[3]+"\">▶ Play</button>":"")+"</p>"+q[1].map(function(o,oi){return"<label><input type='radio' name='"+id+"' value='"+oi+"'>"+"ABC"[oi]+"  "+o+"</label>"}).join("")+"</div>"});
+  h+="</div>"});
+ return h+"<button class='go' data-c='"+k+"'>Yoxla</button><div class='res hide' id='rs"+k+"'></div></div>"}
+var W="<div class='card'><h3>Writing Part 6</h3><p class='ins'>Question 1. Read the email and write a reply (25 words or more).</p><div class='txt'><b>Hi!</b><br>I’m happy you are coming to visit me next month. When will you arrive? What would you like to do here? What food do you like?<br>Sam</div><textarea id='wt' placeholder='Write your email here…'></textarea><div class='meta' id='wc'>0 words (minimum 25)</div><div class='ck'><b>Özünü yoxla:</b><label><input type='checkbox'> Üç suala da cavab verdim (nə vaxt, nə etmək, hansı yemək)</label><label><input type='checkbox'> Ən azı 25 söz yazdım</label><label><input type='checkbox'> Cümlələr böyük hərflə başlayır və nöqtə ilə bitir</label><label><input type='checkbox'> Salamla başlayıb “Best wishes” kimi sözlə bitirdim</label></div><details><summary>Nümunə cavab</summary><p style='margin-top:8px'><em>Hi Sam,</em><br>Thanks for your email! I will arrive on Friday, 12th May, at about six in the evening. I would like to see the old city and go to a museum. I like pizza and fish, but I don’t eat meat. Can’t wait to see you!<br>Best wishes,<br>Tural</p></details></div>";
+var S="<div class='card'><h3>Speaking Part 1 (Interview)</h3><p class='ins'>Examiner sənə şəxsi suallar verir. Hər sualı ucadan cavabla (2-3 cümlə).</p><ul id='q1'>"+["What’s your name?","Where do you live?","What do you do in the evening?","What do you like doing at the weekend?","Tell me about your family."].map(function(x){return"<li>"+x+" <button class='pl' data-s=\""+x+"\">🔊</button></li>"}).join("")+"</ul><details><summary>Nümunə cavablar</summary><p style='margin-top:8px'>My name is Tural. I live in Baku, in a flat near the centre. In the evening I watch TV or study English. At the weekend I like playing football with my friends. There are four people in my family: my parents, my sister and me.</p></details></div><div class='card'><h3>Speaking Part 2 (Discussion)</h3><p class='ins'>Tərəf-müqabilinlə (və ya özünlə) 2 dəqiqə söhbət et.</p><div class='txt'><b>A birthday party</b><br>• Where? • What food? • Music? • Who to invite?</div><p><b>Faydalı ifadələr:</b></p><ul><li>Why don’t we have it at home?</li><li>I think pizza is a good idea.</li><li>What about music?</li><li>Good idea! / I’m not sure.</li></ul><details><summary>Nümunə dialoq</summary><p style='margin-top:8px'>A: Where shall we have the party?<br>B: Why don’t we have it at my house? It’s big.<br>A: Good idea! What about food?<br>B: I think pizza and cake are great.<br>A: And music? B: Let’s ask Leyla to bring her speaker.</p></details></div>";
+function say(lines){try{speechSynthesis.cancel();lines.forEach(function(l,i){var u=new SpeechSynthesisUtterance(l);u.lang="en-GB";u.rate=.9;u.pitch=i%2?1.35:.9;speechSynthesis.speak(u)})}catch(e){}}
+function show(k){cur=k;[].forEach.call($("tb").children,function(b){b.classList.toggle("on",b.dataset.k===k)});
+ mn.innerHTML=k==="w"?W:k==="s"?S:paper(k);if(k==="w")$("wt").oninput=function(){var n=this.value.trim().split(/\s+/).filter(Boolean).length;$("wc").textContent=n+" words (minimum 25)"};window.scrollTo(0,0)}
+T.forEach(function(t){var b=document.createElement("button");b.textContent=t[0];b.dataset.k=t[1];b.onclick=function(){show(t[1])};$("tb").appendChild(b)});
+mn.addEventListener("click",function(e){var b=e.target;
+ if(b.dataset.d){say(b.dataset.d.split("|"));return}if(b.dataset.s){say([b.dataset.s]);return}
+ if(b.dataset.c){var k=b.dataset.c,tot=0,ok=0;[].forEach.call(document.querySelectorAll("#p"+k+" .q"),function(q){tot++;var a=+q.dataset.a,ch=q.querySelector("input:checked");[].forEach.call(q.querySelectorAll("label"),function(l,i){l.classList.remove("ok","no");if(i===a)l.classList.add("ok");else if(ch&&+ch.value===i)l.classList.add("no")});if(ch&&+ch.value===a)ok++});
+  var pc=Math.round(ok/tot*100),lv=pc>=80?"Əla! B1 səviyyəsinə yaxınsan.":pc>=60?"Yaxşı: A2 səviyyəsini göstərirsən (təxmini Pass).":pc>=45?"A2-yə yaxınsan. Səhv etdiyin mövzuları təkrarla.":"Hələ təkrar lazımdır. A2 qrammatika dərslərinə qayıt, sonra yenidən cəhd et.";
+  var r=$("rs"+k);r.classList.remove("hide");r.innerHTML="<b class='s'>"+ok+" / "+tot+" ("+pc+"%)</b>"+lv+"<br><small style='color:var(--m)'>Yaşıl düzgün cavabdır, qırmızı sənin səhvindir. Hər cəhd səni irəli aparır.</small>";
+  try{localStorage.setItem("a2ket:"+k,ok+"/"+tot)}catch(x){}}});
+show("r");
+})();
+</script></body></html>
